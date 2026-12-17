@@ -1,0 +1,625 @@
+/* Colores y fuentes del proyecto */
+:root {
+    --negro: #0d0d0d;
+    --gris-oscuro: #1a1a1a;
+    --dorado: #c9a24d;
+    --rojo: #c1121f;
+    --blanco: #f5f5f5;
+    --fuente-titulos: 'Oswald', sans-serif;
+    --fuente-texto: 'Poppins', sans-serif
+}
+
+body {
+    background-color: var(--negro);
+    color: var(--blanco);
+    font-family: var(--fuente-texto);
+}
+
+h1, h2, h3, .logo, .btn {
+    font-family: var(--fuente-titulos);
+}
+
+/* Header */
+.header {
+    background-color: rgba(13, 13, 13, 0.95);
+    border-bottom: 1px solid var(--dorado);
+}
+
+.logo {
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--dorado);
+}
+
+.nav link:hover {
+    color: var(--dorado) !important;
+}
+
+.nav-icono {
+    display: none;
+}
+
+/* Portada */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 80px;
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)),
+    url('../img/hero.jpg') center / cover no-repeat;
+}
+
+.hero__subtitulo {
+    color: var(--dorado);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.hero__titulo {
+    font-size: 5.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.hero__titulo span {
+    color: var(--dorado);
+}
+
+.hero__botones {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Botones */
+.btn--principal {
+    background-color: var(--dorado);
+    color: var(--negro);
+    padding: 12px 28px;
+}
+
+.btn--principal:hover {
+    background-color: #b08a3a;
+    color: var(--negro);
+}
+
+.btn--secundario {
+    border: 2px solid var(--blanco);
+    color: var(--blanco);
+    padding: 12px 28px;
+}
+
+.btn--secundario:hover {
+    background-color: var(--blanco);
+    color: var(--negro);
+}
+
+/* Responsive: pantallas de celular */
+@media (max-width: 768px) {
+    .hero__titulo {
+        font-size: 2.8rem;
+    }
+}
+
+/* Hamburguesa animada */
+.navbar-toggler {
+    border: none;
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+.hamburguesa {
+    display: block;
+    position: relative;
+    width: 30px;
+    height: 22px;
+}
+
+.linea {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--dorado);
+    border-radius: 3px;
+    transition: all 0.4s ease;
+}
+
+.linea:nth-child(1) { top: 0;}
+.linea:nth-child(2) { top: 50%; transform: translateY(-50%);}
+.linea:nth-child(3) { bottom: 0;}
+
+/* Cuando el menú está ABIERTO: se forma la X */
+.navbar-toggler:not(.collapsed) .linea:nth-child(1) {
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+
+.navbar-toggler:not(.collapsed) .linea:nth-child(2) {
+    opacity: 0;
+    transform: translateY(-20px);
+}
+
+.navbar-toggler:not(.collapsed) .linea:nth-child(3) {
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%) rotate(-45deg);
+}
+
+/*  Menú de celular */
+@media (max-width: 767px) {
+    .navbar-nav {
+        padding: 1.5rem 0;
+    }
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.9rem 0 !important;
+        font-size: 1.1rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        border-bottom: 1px solid rgba(201, 162, 77, 0.15);
+    }
+
+    .nav-icono {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgba(201, 162, 77, 0.4);
+        border-radius: 50%;
+        color: var(--dorado);
+        transition: all 0.3s;
+    }
+
+    .nav-link:hover .nav-icono {
+        background-color: var(--dorado);
+        color: var(--negro);
+    }
+
+    .menu__cta {
+        margin-top: 1.5rem;
+    }
+
+    .header {
+        background-color: var(--negro);
+    }
+
+    /* Los links empiezan invisibles y un poquito arriba */
+    .nav-item {
+        opacity: 0;
+        transform: translateY(-15px);
+        transition: all 0.4s ease;
+    }
+
+   /* Cuando el menú se abre, aparecen */
+   #menu.show .nav-item {
+       opacity: 1;
+       transform: translateY(0);
+   }
+
+   /* Cada link sale un poquito despues del anterior */
+   #menu.show .nav-item:nth-child(1) { transition-delay: 0.1s;}
+   #menu.show .nav-item:nth-child(2) { transition-delay: 0.2s;}
+   #menu.show .nav-item:nth-child(3) { transition-delay: 0.3s;}
+   #menu.show .nav-item:nth-child(4) { transition-delay: 0.4s;}
+   #menu.show .nav-item:nth-child(5) { transition-delay: 0.5s;}
+   #menu.show .nav-item:nth-child(6) { transition-delay: 0.6s;}
+}
+/* ========== Titulos de sección (los reusamos en todas) ===== */
+.titulo-seccion__sub {
+    color: var(--dorado);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+}
+
+.titulo-seccion__titulo {
+    font-size: 3rem;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+}
+
+.titulo-seccion__titulo span {
+    color: var(--dorado);
+}
+
+/* ========== Sección de servicios ======== */
+.servicios {
+    padding: 6rem;
+    background-color: var(--gris-oscuro);
+}
+
+.servicios__intro {
+    color: #9a9a9a;
+    margin-bottom: 2rem;
+    max-width: 400px;
+}
+
+/* ========== La carta ======= */
+.carta {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.carta__item {
+    padding: 1.25rem;
+    border-bottom: 1px solid rgba(201, 162, 77, 0.15);
+}
+
+.carta__fila {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+}
+
+.carta__nombre {
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.carta__linea {
+    flex: 1;
+    border-bottom: 2px dotted rgba(201, 162, 77, 0.4)
+}
+
+.carta__precio {
+    font-family: var(--fuente-titulos);
+    font-size: 1.4rem;
+    color: var(--dorado);
+}
+
+.carta__desc {
+    color: #9a9a9a;
+    font-size: 0.9rem;
+    margin: 0.4rem 0 0;
+}
+
+/* ======= Galería ====== */
+.galeria {
+    padding: 6rem 0;
+    background-color: var(--negro);
+}
+
+.galeria__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 260px;
+    gap: 1rem;
+}
+
+.galeria__item {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.galeria__item--grande {
+    grid-row: span 2;
+}
+
+.galeria__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: filter 0.5s ease, transform 0.5s ease;
+}
+
+.galeria__item:hover img {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+}
+
+/* En celular */
+@media (max-width : 767px) {
+    .galeria__grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 180px;
+    }
+
+    .galeria__item--grande {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+
+    .titulo-seccion__titulo {
+        font-size: 2.2rem;
+    }
+}
+
+/* En pantallas táctiles no hay hover: mostramos las fotos a color */
+@media (hover: none) {
+    .galeria__item img {
+        filter: none;
+    }
+}
+
+/* ===== Equipo ===== */
+.equipo {
+    padding: 6rem 0;
+    background-color: var(--gris-oscuro);
+}
+
+.barbero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    aspect-ratio: 3 / 4;
+}
+
+.barbero__foto {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    object-position: center top;
+}
+
+.barbero__info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 3rem 1.5rem 1.5rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+}
+
+/* Rayita dorada encima del nombre */
+.barbero__info::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 2px;
+    background-color: var(--dorado);
+    margin-bottom: 0.75rem;
+    transition: width 0.4s ease;
+}
+
+.barbero__nombre {
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.barbero__rol {
+    color: var(--dorado);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0.25rem 0 0;
+}
+
+/* Al pasar el mouse */
+.barbero:hover .barbero__foto {
+    transform: scale(1.05);
+}
+
+.barbero:hover .barbero__info::before {
+    width: 80px;
+}
+
+/* ====== Contacto ======= */
+.contacto {
+    padding: 6rem 0;
+    background-color: var(--negro);
+}
+
+.contacto__dato {
+    margin-bottom: 2rem;
+    font-style: normal;
+}
+
+.contacto__label {
+    display: block;
+    font-family: var(--fuente-titulos);
+    color: var(--dorado);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Horarios */
+.horarios {
+    margin: 0;
+}
+
+.horarios__fila {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.horarios dt {
+    font-weight: 400;
+    color: #9a9a9a;
+}
+
+.horarios dd {
+    margin: 0;
+}
+
+/* Links de Whatsapp */
+.contacto a {
+    color: var(--blanco);
+    text-decoration: none;
+    border-bottom: 1px solid var(--dorado);
+    transition: color 0.3s;
+}
+
+.contacto a:hover {
+    color: var(--dorado);
+}
+
+/* Mapa */
+.mapa {
+    height: 450px;
+    border: 1px solid rgba(201, 162, 77, 0.3);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.mapa iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: grayscale(100%) invert(92%) contrast(85%);
+}
+
+/* ===== Footer ====== */
+.footer {
+    background-color: #050505;
+    border-top: 1px solid rgba(201, 162, 77, 0.3);
+    padding: 4rem 0 2rem;
+    padding-bottom: 6rem;
+}
+
+.footer .logo {
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: var(--blanco);
+    text-decoration: none;
+}
+
+.footer__frase {
+    color: #9a9a9a;
+    font-size: 0.9rem;
+    margin: 0.5rem 0 0;
+}
+
+.footer__nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.footer__nav a {
+    color: #9a9a9a;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+    transition: color 0.3s;
+}
+
+.footer__nav a:hover {
+    color: var(--dorado);
+}
+
+.footer__redes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+.footer__redes a {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(201, 162, 77, 0.4);
+    border-radius: 50%;
+    color: var(--blanco);
+    font-size: 1.1rem;
+    transition: all 0.3s;
+}
+
+.footer__redes a:hover {
+    background-color: var(--dorado);
+    border-color: var(--dorado);
+    color: var(--negro);
+}
+
+.footer__copy {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.8rem;
+    color: #6b6b6b;
+}
+
+.footer__copy p {
+    margin: 0;
+}
+
+.footer__copy a {
+    color: var(--dorado);
+    text-decoration: none;
+}
+
+/* ========== Whatsapp flotante ============ */
+.whatsapp-flotante {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #25d366;
+    color: #fff;
+    font-size: 1.8rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    z-index: 200;
+    transition: transform 0.3s;
+}
+
+.whatsapp-flotante:hover {
+    transform: scale(1.1);
+    color: #fff;
+}
+
+/* ====== Animación al hacer Scroll =========== */
+.js .revelar {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.js .revelar.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Personas que prefieren menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+    .js .revelar {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+@media (max-width : 767px) {
+    .footer {
+        text-align: center;
+    }
+
+    .footer__redes,
+    .footer__copy {
+        justify-content: center;
+    }
+}
