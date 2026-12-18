@@ -4,7 +4,7 @@ Landing page para una barberia urbana, con diseño responsive en negro y dorado.
 
 **Demo:** https://jhonstivmarin.github.io/savage-barber/
 
-## Caracteristicas
+## Características
 
 - Carta de precios con estilo de menú de barbería
 - Galería de cortes en cuadricula con efecto blanco y negro → color
